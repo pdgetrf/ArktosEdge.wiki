@@ -1,1 +1,3 @@
 [Community Meeting videos](https://youtube.com/playlist?list=PLQtlO1kVWGXkRGkjSrLGEPJODoPb8s5FM)
+
+[Deep Dive: KubeEdge - Cindy Xing, Futurewei](https://youtu.be/LuiYF2vi2nE)
