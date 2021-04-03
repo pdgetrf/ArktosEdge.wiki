@@ -5,3 +5,6 @@
 - Idea dump:
   - Beehive also good for modular (only boot with required binaries)
   - Service mesh for communication
+
+- Reference design 
+  - KubeEdge [EdgeSite](https://github.com/kubeedge/kubeedge/blob/master/docs/proposals/EdgeSite.md)
