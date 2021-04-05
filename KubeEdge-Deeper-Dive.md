@@ -8,3 +8,7 @@
 
 - Reference design 
   - KubeEdge [EdgeSite](https://github.com/kubeedge/kubeedge/blob/master/docs/proposals/EdgeSite.md)
+
+- Service mesh
+  - [Demystifying Service Mesh](https://youtu.be/bEFILWrRJJ4)
+  - [Introducing Envoy-Based Service Mesh at Booking.com](https://youtu.be/Pus2ytdEfrQ)
