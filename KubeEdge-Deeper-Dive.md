@@ -12,3 +12,5 @@
 - Service mesh
   - [Demystifying Service Mesh](https://youtu.be/bEFILWrRJJ4)
   - [Introducing Envoy-Based Service Mesh at Booking.com](https://youtu.be/Pus2ytdEfrQ)
+
+- [Quic](https://medium.com/codavel-blog/quic-vs-tcp-tls-and-why-quic-is-not-the-next-big-thing-d4ef59143efd)
