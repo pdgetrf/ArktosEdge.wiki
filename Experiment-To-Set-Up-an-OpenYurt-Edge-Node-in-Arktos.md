@@ -1,6 +1,6 @@
 This is a PoC work to show that Arktos is able to work with different Edge-Node architectures, with minimal changes. 
 
-## Step I: start an arktos cluster ##
+** Step I: start an arktos cluster **
 Start  an arktos cluster with a worker node following instructions at https://github.com/CentaurusInfra/arktos/blob/master/docs/setup-guide/multi-node-dev-cluster.md
 
 Note: the command to start master arktos is (disabling  node-lifecycle controller):
