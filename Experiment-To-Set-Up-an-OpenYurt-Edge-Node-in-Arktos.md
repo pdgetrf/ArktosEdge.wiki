@@ -1,4 +1,4 @@
-This is a PoC work to show that Arktos is able to work with different Edge-Node designs, with minimal changes. 
+This is a PoC work to show that Arktos is able to work with different Edge-Node designs, such as OpenYurt, with minimal changes. 
 
 ### Set-Up Steps
 **Step I: start an arktos cluster with a worker node**
