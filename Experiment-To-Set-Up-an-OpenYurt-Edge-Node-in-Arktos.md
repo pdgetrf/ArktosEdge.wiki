@@ -61,7 +61,7 @@ Then change the server config in the file to the following
 By default, openyurt uses a pod to run yurthub. Since it is a PoC experiment, I simply start a process, using the following command under the openyurt repo directory:
 
 ```
-ARKTOS_WORKER_NODE=true _output/bin/yurthub  --v=2 --server-addr=http://172.31.26.146:8080 --node-name=ip-172-31-23-48
+ARKTOS_WORKER_NODE=true _output/bin/yurthub  --v=2 --server-addr=http://[worker_node_machine_IP]:8080 --node-name=[worker_node_machine_name]
 ```
 
 **Step 6: reset kubelet**
@@ -75,6 +75,7 @@ This forces the kubelet to yurthub, instead of kube-apiserver.
 then restart the kubelet. 
 
 ### Verification:
+
 1. Use the following yaml file to deploy a pod named "edgenginx" to an edge node ( the "nodeselector" in the yaml makes sure the pod will be scheduled to the edge node):
 ```
 apiVersion: v1
@@ -91,7 +92,18 @@ spec:
 ```
 
 2. stop the yurthub process in the worker machine and wait for one minute.
-In the “kubectl get nodes” will show the edge node is in “NotReady” state. “kubectl get pods- AT” will show this pod is still running.
+
+In the master machine, run
+```
+kubectl get nodes
+```
+It will show the edge node is in “NotReady” state.
+
+Then run 
+```
+kubectl get pods
+```
+You will show the edgenginx pod is still running. It is not evicted though the 
 
 Wait another a few minutes, restart the yurthub process in the worker machine. You will see the pod continues to run, never being evicted. 
 
