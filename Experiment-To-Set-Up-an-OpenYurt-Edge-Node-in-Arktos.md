@@ -17,44 +17,55 @@ server: http://[Master_IP]:8080
 I did use 'https://[Master_IP]:6443', in order to avoid revising the /tmp/arktos/kubelet.kubeconfig each time after the master arktos restarts.
 
 
-Step 2: label nodes
-IN the master machine, run the following commands:
+**Step 2: label nodes**
+
+In the master machine, run the following commands:
+```
 kubectl label node [Master_machine_name] alibabacloud.com/is-edge-worker=false
 kubectl label node [worker_machine_name] alibabacloud.com/is-edge-worker=true
 kubectl annotate node [worker_machine_name]  node.beta.alibabacloud.com/autonomy=true
  
 kubectl apply -f https://github.com/openyurtio/openyurt/blob/master/config/setup/yurt-controller-manager.yaml
+```
 
-Step 3: build yurthub
+**Step 3: build openyurt binaries**
+
 In the worker node machine, clone the repo of https://github.com/chenqianfzh/openyurt, and checkout the branch arktos-working.
 Under the openyurt repo folder, run the following command to build yurthub.
+```
 make WHAT=cmd/yurthub
+```
 
-Step 4: update the yurthub config files
-cp /tmp/arktos/kubelet.kubeconfig  /var/lib/yurthub/yurthub.conf:
-- cluster:
+**Step 4: update the yurthub config files**
+
+create yurthub config file by running:
+```
+cp /tmp/arktos/kubelet.kubeconfig  /var/lib/yurthub/yurthub.conf
+```
+
+Note: /tmp/arktos/kubelet.kubeconfig is created in Step 1.
  
-    server: http://[Master_IP]:8080
-  name: default-cluster
- 
- 
- 
+Create the kubelet.conf as follows.
+```
 cp /tmp/arktos/kubelet.kubeconfig  /var/lib/openyurt/kubelet.conf
-change the server config in the file to the following
- 
-- cluster:
+```
+Then change the server config in the file to the following
+```
     server: http://127.0.0.1:10261
-  name: local-up-cluster
+```
 
-Step 5:  start yurthub
-Start the yurthub process (openyurt uses a pod to run yurthub). For PoC purpose, I start it as a process.
-Run the following command:
-ARKTOS_WORKER_NODE=true _output/bin/yurthub   --v=2 --server-addr=http://172.31.26.146:8080 --node-name=ip-172-31-23-48
+**Step 5: Start yurthub**
 
-Step 6: reset kubelet
-In the worker machine, update the server config in /tmp/arktos/kubelet.kubeconfig as follows, to talk to to yurthub, instead of apiserver directly: 
+By default, openyurt uses a pod to run yurthub. Since it is a PoC experiment, I simply start a process, using the following command under the openyurt repo directory:
+``
+ARKTOS_WORKER_NODE=true _output/bin/yurthub  --v=2 --server-addr=http://172.31.26.146:8080 --node-name=ip-172-31-23-48
+
+**Step 6: reset kubelet**
+
+In the worker machine, update the server config in /tmp/arktos/kubelet.kubeconfig to set the server config as follows: 
 server: http://127.0.0.1:10261
 
+This forces the kubelet to yurthub, instead of kube-apiserver. 
 then restart the kubelet. 
 
 ### Verification:
