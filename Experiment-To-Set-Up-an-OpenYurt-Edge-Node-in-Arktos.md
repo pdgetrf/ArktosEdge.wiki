@@ -107,13 +107,15 @@ You will see the edgenginx pod is still running. It is not evicted though the no
 
 3. Wait another a few minutes, restart the yurthub process in the worker machine. You will see the node status back to "Ready" and the edgengix pod continuing to work as if nothing has happen to the node.
 
-### Explanation About Code Change in https://github.com/chenqianfzh/openyurt/commits/arktos-working
+### Explanation About Code Change to Adapt OpenYurt to Arktos
 
-Openyurt is created based on kubeadm and works in the secure mode only. The code change is to:
+Code change is in https://github.com/chenqianfzh/openyurt/commits/arktos-working
+
+Openyurt is created based on kubeadm and works in the secure mode only. The adaptation code change is to:
 1. skip the security check when the environment variable ARKTOS_WORKER_NODE is set to "true" 
 2. point the code to arktos's config files when the environment variable ARKTOS_WORKER_NODE is set to "true"
 
-In short, I just made some configuration changes to the yurthub and then it works well with Arktos. Therefore this experiment confirms that Arktos can work with other edge-node architectures.
+In short, I just made some configuration changes to the yurthub and then it works well with Arktos. Therefore this experiment confirms that Arktos can work with an edge-node architectures, such as OPenYurt.
 
 ### Issues of Openyurt
 
@@ -121,7 +123,7 @@ I feel OpenYurt is still a PoC work. It is not fit for real-life adoption becaus
 
 1.  There is no way to create an edge node directly. You have to create a regular node first, then convert it. That is inconvenient in some use scenarios. Yet I believe a solution should not cost much efforts.
 
-2. I am afraid edge nodes and regular nodes cannot co-exist, as node-lifecycle controller is disabled. (still need to check)
+2. I am afraid edge nodes and regular nodes cannot co-exist, as node-lifecycle controller is disabled. (still need to double check)
 
 3. No management facility to the edge nodes when the edge nodes are offline. We usually use kubectl to manage resources in a K8S cluster. When the edge nodes are offline from the master control plane, kubectl no longer works. Openyurt does not show a way to manage the pods in an offline edge nodes.
 
