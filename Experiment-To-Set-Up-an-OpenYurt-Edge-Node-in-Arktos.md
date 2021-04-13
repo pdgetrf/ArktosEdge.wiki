@@ -1,19 +1,20 @@
-This is a PoC work to show that Arktos is able to work with different Edge-Node architectures, with minimal changes. 
+This is a PoC work to show that Arktos is able to work with different Edge-Node designs, with minimal changes. 
 
-### Overview of the Code Changes
-
+### Set-Up Steps
 **Step I: start an arktos cluster with a worker node**
 
-Start an arktos cluster with a worker node following instructions at https://github.com/CentaurusInfra/arktos/blob/master/docs/setup-guide/multi-node-dev-cluster.md
+Start an arktos cluster with a worker node following instructions at https://github.com/CentaurusInfra/arktos/blob/master/docs/setup-guide/multi-node-dev-cluster.md with the following changes.
 
-Note: the command to start master arktos should be (node-lifecycle controller needs to be disabled to prevent ):
+1. the command to start master arktos is (node-lifecycle controller needs to be disabled to prevent pods from being evicted when the nodes are offline):
 ```
 RUN_CONTROLLERS="*,-nodelifecycle" hack/arktos-up.sh
 ```
 
-Tip: for the convenience of test, I set the server in the /tmp/arktos/kubelet.kubeconfig as follows:
+2. for the convenience of test, I set the 'server config' in the /tmp/arktos/kubelet.kubeconfig as follows:
+```
 server: http://[Master_IP]:8080
-instead of using the default  https://[Master_IP]:6443, to avoid revising the tmp/arktos/kubelet.kubeconfig each time after the master restarts.
+```
+I did use 'https://[Master_IP]:6443', in order to avoid revising the /tmp/arktos/kubelet.kubeconfig each time after the master arktos restarts.
 
 
 Step 2: label nodes
