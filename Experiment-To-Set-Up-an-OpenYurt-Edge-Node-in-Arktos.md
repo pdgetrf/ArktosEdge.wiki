@@ -32,6 +32,7 @@ kubectl apply -f https://github.com/openyurtio/openyurt/blob/master/config/setup
 
 In the worker node machine, clone the repo of https://github.com/chenqianfzh/openyurt, and checkout the branch arktos-working.
 Under the openyurt repo folder, run the following command to build yurthub.
+
 ```
 make WHAT=cmd/yurthub
 ```
@@ -46,6 +47,7 @@ cp /tmp/arktos/kubelet.kubeconfig  /var/lib/yurthub/yurthub.conf
 Note: /tmp/arktos/kubelet.kubeconfig is created in Step 1.
  
 Create the kubelet.conf as follows.
+
 ```
 cp /tmp/arktos/kubelet.kubeconfig  /var/lib/openyurt/kubelet.conf
 ```
@@ -57,13 +59,17 @@ Then change the server config in the file to the following
 **Step 5: Start yurthub**
 
 By default, openyurt uses a pod to run yurthub. Since it is a PoC experiment, I simply start a process, using the following command under the openyurt repo directory:
-``
+
+```
 ARKTOS_WORKER_NODE=true _output/bin/yurthub  --v=2 --server-addr=http://172.31.26.146:8080 --node-name=ip-172-31-23-48
+```
 
 **Step 6: reset kubelet**
 
-In the worker machine, update the server config in /tmp/arktos/kubelet.kubeconfig to set the server config as follows: 
+In the worker node machine, update the server config in /tmp/arktos/kubelet.kubeconfig to the follows:
+``` 
 server: http://127.0.0.1:10261
+```
 
 This forces the kubelet to yurthub, instead of kube-apiserver. 
 then restart the kubelet. 
