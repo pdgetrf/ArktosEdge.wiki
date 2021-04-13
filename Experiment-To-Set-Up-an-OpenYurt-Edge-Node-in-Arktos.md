@@ -105,7 +105,7 @@ kubectl get pods
 ```
 You will see the edgenginx pod is still running. It is not evicted though the node is offline.
 
-3. Wait another a few minutes, restart the yurthub process in the worker machine. You will see the node status back to "Ready" and the edgengix pod continuing to work as if nothing has happen to the node.
+3. Wait another a few minutes, restart the yurthub process in the worker machine. You will see the node status back to "Ready" and the edgengix pod working as if the edge node has never gone offline.
 
 ### Explanation About Code Change to Adapt OpenYurt to Arktos
 
