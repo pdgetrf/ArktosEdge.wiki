@@ -1,10 +1,15 @@
 This is a PoC work to show that Arktos is able to work with different Edge-Node architectures, with minimal changes. 
 
-**Step I: start an arktos cluster**
-Start  an arktos cluster with a worker node following instructions at https://github.com/CentaurusInfra/arktos/blob/master/docs/setup-guide/multi-node-dev-cluster.md
+### Overview of the Code Changes
 
-Note: the command to start master arktos is (disabling  node-lifecycle controller):
+**Step I: start an arktos cluster with a worker node**
+
+Start an arktos cluster with a worker node following instructions at https://github.com/CentaurusInfra/arktos/blob/master/docs/setup-guide/multi-node-dev-cluster.md
+
+Note: the command to start master arktos should be (node-lifecycle controller needs to be disabled to prevent ):
+```
 RUN_CONTROLLERS="*,-nodelifecycle" hack/arktos-up.sh
+```
 
 Tip: for the convenience of test, I set the server in the /tmp/arktos/kubelet.kubeconfig as follows:
 server: http://[Master_IP]:8080
@@ -51,8 +56,9 @@ server: http://127.0.0.1:10261
 
 then restart the kubelet. 
 
-Verfication:
-Create a pod to schedule to an edge node:
+### Verification:
+1. Use the following yaml file to deploy a pod named "edgenginx" to an edge node ( the "nodeselector" in the yaml makes sure the pod will be scheduled to the edge node):
+```
 apiVersion: v1
 kind: Pod
 metadata:
@@ -63,9 +69,11 @@ spec:
     image: nginx
     imagePullPolicy: IfNotPresent
   nodeSelector:
-alibabacloud.com/is-edge-worker: "true"
+    alibabacloud.com/is-edge-worker: "true"
+```
 
-stop the yurthub process and wait for one minute. “kubectl get nodes” will show the edge node is in “NotReady” state. “kubectl get pods- AT” will show this pod is still running.
+2. stop the yurthub process in the worker machine and wait for one minute.
+In the “kubectl get nodes” will show the edge node is in “NotReady” state. “kubectl get pods- AT” will show this pod is still running.
 
 Wait another a few minutes, restart the yurthub process in the worker machine. You will see the pod continues to run, never being evicted. 
 
