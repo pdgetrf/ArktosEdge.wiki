@@ -123,11 +123,9 @@ I feel OpenYurt is still a PoC work. It is not fit for real-life adoption becaus
 
 1.  There is no way to create an edge node directly. You have to create a regular node first, then convert it. That is inconvenient in some use scenarios. Yet I believe a solution should not cost much efforts.
 
-2. I am afraid edge nodes and regular nodes cannot co-exist, as node-lifecycle controller is disabled. (still need to double check)
+2. No management facility to the edge nodes when the edge nodes are offline. We usually use kubectl to manage resources in a K8S cluster. When the edge nodes are offline from the master control plane, kubectl no longer works. Openyurt does not show a way to manage the resources (for ex., check the pods status or list the pods) in an offline edge node.
 
-3. No management facility to the edge nodes when the edge nodes are offline. We usually use kubectl to manage resources in a K8S cluster. When the edge nodes are offline from the master control plane, kubectl no longer works. Openyurt does not show a way to manage the resources (for ex., check the pods status or list the pods) in an offline edge node.
-
-4. The status of edge-node pods are confusing. The status of the pods are always "Running" when the edge nodes are offline. It should be something like "Offline".
+3. The status of edge-node pods are confusing. The status of the pods are always "Running" when the edge nodes are offline. It should be something like "Offline".
 
 
 
